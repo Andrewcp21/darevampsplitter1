@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Redirecting...</title>
+    <script>
+        // Get current URL parameters
+        const currentParams = new URLSearchParams(window.location.search);
+
+        // Build base URLs for Data Analytics Mini Course
+        const url1 = new URL("https://enroll.revou.co/data-analytics-mc?x6=a1");
+        const url2 = new URL("https://enroll.revou.co/data-analytics-mc?x6=a2");
+
+        // Copy all parameters from current URL to both redirect URLs
+        currentParams.forEach((value, key) => {
+            url1.searchParams.append(key, value);
+            url2.searchParams.append(key, value);
+        });
+
+        // Randomize 50/50
+        if (Math.random() < 0.5) {
+            window.location.href = url1.toString();
+        } else {
+            window.location.href = url2.toString();
+        }
+    </script>
+</head>
+
+<body>
+    <p>Redirecting, please wait...</p>
+</body>
+
+</html>
